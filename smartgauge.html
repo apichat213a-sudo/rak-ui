@@ -552,6 +552,7 @@ body.native #stage{position:fixed;inset:0;border-radius:0;box-shadow:none;backgr
 #sSetup .stab{flex:1;height:auto;min-height:46px;max-height:78px}
 #sSetup .stab span,#sSetup .stab.on span{color:#ffa91f;background:none!important;border:0!important;box-shadow:none!important;border-radius:0}
 #sSetup .stab{-webkit-tap-highlight-color:transparent;outline:none}
+#sSetup .stab span{flex:none!important;width:28px!important;height:28px!important;display:flex!important;align-items:center;justify-content:center;font-size:0!important}
 #sSetup .stabs{gap:9px}
 
 /* v99b: เส้นเฉียงที่มุมตัด */
@@ -1030,7 +1031,8 @@ const ST={tab:'conn'};
 function buildSetup(){const el=$('#sSetup'),ps=NATIVE?[200,150]:[260,195],on=c=>c?'background:var(--ac)!important;color:#fff!important;font-weight:700;box-shadow:0 0 10px var(--ac)':'';
  const seg=(t,items)=>`<div class="srow"><span>${t}</span><div style="flex:1;display:flex;gap:6px">${items.map(([lbl,act,v,o])=>`<button class="ob" data-act="${act}" data-v="${v}" style="flex:1;height:34px;${on(o)}">${lbl}</button>`).join('')}</div></div>`;
  const row=(k,v,c)=>`<div class="srow"><span>${k}</span><b style="color:${c||'#fff'}">${v}</b></div>`;
- const tabs=[['conn','<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:middle"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg>','CONNECT','เชื่อมต่อ'],['ecu','ⓘ','ECU INFO','ข้อมูลกล่อง'],['look','◐','THEME','ธีมสี'],['logo','▣','LOGO','โลโก้เกจ'],['fw','⬢','FIRMWARE','เฟิร์มแวร์']];
+ const SI=d=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block">${d}</svg>`;
+ const tabs=[['conn',SI('<path d="M13 2L5 14h6l-1 8 8-12h-6z" fill="currentColor"/>'),'CONNECT','เชื่อมต่อ'],['ecu',SI('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),'ECU INFO','ข้อมูลกล่อง'],['look',SI('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>'),'THEME','ธีมสี'],['logo',SI('<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="8" y="8" width="8" height="8" fill="currentColor"/>'),'LOGO','โลโก้เกจ'],['fw',SI('<path d="M12 2l8.5 5v10L12 22l-8.5-5V7z" fill="currentColor"/>'),'FIRMWARE','เฟิร์มแวร์']];
  if(!tabs.some(t=>t[0]===ST.tab))ST.tab='conn';
  const E=SH.ecu||{},src=SH.source==='gauge'?'gauge':'ftdi',gps=live.gps||{};
  let body='';
